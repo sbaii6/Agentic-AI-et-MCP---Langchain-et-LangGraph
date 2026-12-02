@@ -1,0 +1,14 @@
+.env
+.env.*
+.venv/
+.uv-cache/
+.jupyter/
+.ipython/
+__pycache__/
+*.py[cod]
+chroma_db/
+.streamlit/secrets.toml
+.langgraph_api/
+.pytest_cache/
+D_synthese/data/images_extraites/
+D_synthese/data/user_images/

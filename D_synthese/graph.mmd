@@ -1,0 +1,26 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	orchestrator(orchestrator)
+	agent_documentaire(agent_documentaire)
+	doc_tools(doc_tools)
+	agent_garantie(agent_garantie)
+	warranty_tools(warranty_tools)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> orchestrator;
+	agent_documentaire -. &nbsp;tools&nbsp; .-> doc_tools;
+	agent_documentaire -.-> orchestrator;
+	agent_garantie -.-> orchestrator;
+	agent_garantie -. &nbsp;tools&nbsp; .-> warranty_tools;
+	doc_tools --> agent_documentaire;
+	orchestrator -. &nbsp;FINISH&nbsp; .-> __end__;
+	orchestrator -.-> agent_documentaire;
+	orchestrator -.-> agent_garantie;
+	warranty_tools --> agent_garantie;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc

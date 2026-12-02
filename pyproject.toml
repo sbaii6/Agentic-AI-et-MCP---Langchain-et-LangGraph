@@ -1,0 +1,42 @@
+[project]
+name = "tp5-agentic-ai"
+version = "0.1.0"
+description = "Activité pratique sur LangChain, LangGraph et MCP"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+  "langchain>=1.2",
+  "langgraph>=1.1",
+  "langchain-openai",
+  "langchain-huggingface",
+  "sentence-transformers",
+  "langchain-mcp-adapters>=0.2",
+  "langchain-tavily",
+  "langchain-community",
+  "langchain-chroma",
+  "chromadb",
+  "mcp[cli]>=1.27",
+  "python-dotenv",
+  "ipykernel",
+  "jupyterlab",
+  "streamlit",
+  "langgraph-cli[inmem]",
+  "pymupdf",
+  "pillow",
+  "duckduckgo-search",
+  "ddgs",
+  "langchain-experimental",
+  "reportlab",
+  "pydantic>=2",
+]
+
+[tool.uv]
+package = false
+
+[dependency-groups]
+dev = ["pytest>=8", "pytest-asyncio>=0.24"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
