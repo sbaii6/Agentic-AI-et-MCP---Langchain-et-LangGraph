@@ -1,7 +1,7 @@
 {
-  "dependencies": ["../"],
+  "dependencies": ["."],
   "graphs": {
-    "service_apres_vente": "./studio_graph.py:graph"
+    "service_apres_vente": "./D_synthese/studio_graph.py:graph"
   },
-  "env": "../.env"
+  "env": ".env"
 }

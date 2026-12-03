@@ -98,7 +98,7 @@ def describe_image(image_path: Path) -> str:
     encoded = base64.b64encode(image_path.read_bytes()).decode("ascii")
     suffix = image_path.suffix.lstrip(".").lower()
     mime = "jpeg" if suffix in {"jpg", "jpeg"} else suffix
-    response = get_vision_llm().invoke([HumanMessage(content=[{"type": "text", "text": "Décris précisément les éléments visuels et le sens opérationnel de cette illustration de manuel d'imprimante. Réponds en français."}, {"type": "image_url", "image_url": {"url": f"data:image/{mime};base64,{encoded}"}}])])
+    response = get_vision_llm().invoke([HumanMessage(content=[{"type": "text", "text": "Décris uniquement ce qui est visible dans cette illustration : couleurs, formes et texte lisible. N'interprète pas les éléments et n'en invente pas la signification. Réponds en français."}, {"type": "image_url", "image_url": {"url": f"data:image/{mime};base64,{encoded}"}}])])
     return str(response.content)
 
 def index_with_chroma(texts: list[Document], image_records: list[dict]) -> None:

@@ -32,7 +32,7 @@ uv run python -m D_synthese.main
 uv run python -m streamlit run D_synthese/streamlit_app.py
 ```
 
-L'ingestion crée deux manuels de démonstration si `data/manuels/` est vide. Les légendes visuelles sont générées avec le modèle de vision configuré ; les légendes et les passages texte sont vectorisés avec sentence-transformers. Les appels texte et vision utilisent le fournisseur compatible OpenAI configuré par `OPENAI_API_KEY`, `OPENAI_BASE_URL`, `TEXT_MODEL` et `VISION_MODEL`. Le premier lancement des embeddings peut télécharger le modèle. Le champ image accepte un fichier téléversé et transmet sa référence au serveur MCP. Pour LangGraph Studio, lancer depuis la racine : `uv run --directory D_synthese python -m langgraph_cli dev --config langgraph.json`.
+L'ingestion crée deux manuels de démonstration si `data/manuels/` est vide. Les légendes visuelles décrivent uniquement les couleurs, formes et textes lisibles, sans interpréter l'illustration ; les légendes et les passages texte sont vectorisés avec sentence-transformers. Les réponses RAG s'appuient sur les passages texte et les photos servent uniquement à rechercher le passage correspondant. Après une modification de l'ingestion, supprimer `chroma_db/` à la racine puis relancer `uv run python D_synthese/ingest.py` pour reconstruire l'index. Les appels texte et vision utilisent le fournisseur compatible OpenAI configuré par `OPENAI_API_KEY`, `OPENAI_BASE_URL`, `TEXT_MODEL` et `VISION_MODEL`. Le premier lancement des embeddings peut télécharger le modèle. Le champ image accepte un fichier téléversé et transmet sa référence au serveur MCP. Pour LangGraph Studio, lancer depuis la racine : `uv run --directory D_synthese python -m langgraph_cli dev --config langgraph.json`.
 
 ## Scénarios
 

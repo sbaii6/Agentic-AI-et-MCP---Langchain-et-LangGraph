@@ -5,6 +5,7 @@ from langchain_core.messages import AIMessage, HumanMessage, ToolMessage
 from langchain_core.tools import tool
 from langgraph.checkpoint.memory import InMemorySaver
 from D_synthese.orchestrator import RouteDecision, create_graph
+from D_synthese import agents
 
 def make_tools(calls: list[str]):
     """Crée des outils déterministes et enregistre chaque exécution."""
@@ -74,3 +75,27 @@ async def test_graph_defaults_to_platform_managed_persistence():
     """Vérifie que Studio peut charger le graphe sans checkpointer personnalisé."""
     graph = await create_graph(doc_tools=[make_tools([])])
     assert graph.checkpointer is None
+
+@pytest.mark.asyncio
+async def test_document_agent_prompt_includes_image_guidance(monkeypatch):
+    """Vérifie les consignes de restitution et de description visuelle."""
+    prompts = []
+
+    class FakeModel:
+        def bind_tools(self, tools):
+            return self
+
+        async def ainvoke(self, messages):
+            prompts.append(messages[0].content)
+            return AIMessage(content="Réponse de test")
+
+    monkeypatch.setenv("OPENAI_API_KEY", "test-key")
+    monkeypatch.setattr(agents, "get_llm", lambda: FakeModel())
+    node = agents.make_agent_node("agent_documentaire", [], "Prompt de base.")
+
+    await node({"messages": [], "image_ref": "photo.png"})
+
+    prompt = prompts[0]
+    assert "Recopie en tête de ta réponse la ligne « Image analysée : ... »" in prompt
+    assert "relie-le explicitement au tableau des voyants du manuel (couleur et état)" in prompt
+    assert "N'affirme jamais qu'un élément clignote si l'image ne le montre pas." in prompt

@@ -18,7 +18,15 @@ def make_agent_node(agent_name: str, tools: list, system_prompt: str):
         model = get_llm().bind_tools(tools)
         prompt = system_prompt
         if agent_name == "agent_documentaire":
-            prompt += f" Référence de l'image utilisateur : {state.get('image_ref') or 'aucune'} ; transmet-la à rag_multimodal si elle est définie."
+            prompt += (
+                f" Référence de l'image utilisateur : {state.get('image_ref') or 'aucune'} ; "
+                "transmets-la à rag_multimodal si elle est définie. Recopie en tête de ta réponse "
+                "la ligne « Image analysée : ... » retournée par rag_multimodal. Si l'image montre "
+                "un voyant matériel, relie-le explicitement au tableau des voyants du manuel "
+                "(couleur et état). Si l'image montre aussi un élément absent du manuel "
+                "(message à l'écran, pictogramme), signale-le séparément. N'affirme jamais qu'un "
+                "élément clignote si l'image ne le montre pas."
+            )
         message = await model.ainvoke([SystemMessage(content=prompt), *state["messages"]])
         response = AIMessage(content=message.content, tool_calls=message.tool_calls, name=agent_name)
         return {"messages": [response]}
